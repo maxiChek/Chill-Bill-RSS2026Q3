@@ -2,6 +2,7 @@ import { createTextField, createLabel } from './helpers/fields';
 import type { Member, Expense, ExpenseSplit } from '../models/types';
 import { buildEqualSplits } from '../domain/split';
 import { toKopecks } from '../domain/money';
+import { openConfirmDialog } from './helpers/dialog';
 
 type CreateOperationViewHandlers = {
   onSubmit: (expense: Expense) => void;
@@ -120,6 +121,12 @@ export function createOperationView(
     const totalKopecks = toKopecks(Number(amountInput.value));
 
     if (isNaN(totalKopecks) || totalKopecks <= 0) {
+      void openConfirmDialog({
+        title: 'Ошибка',
+        text: 'Сначала введите корректную общую сумму операции',
+        submitLabel: 'ОК',
+        cancelLabel: '',
+      });
       return;
     }
 

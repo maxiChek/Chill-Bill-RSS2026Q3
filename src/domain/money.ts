@@ -18,5 +18,5 @@ export function formatMoney(amountInMinorUnits: number): string {
 }
 
 export function toKopecks(amount: number): number {
-  return Math.round(amount * 100);
+  return Math.round(amount * moneySettings.minorUnitsPerMajorUnit);
 }
