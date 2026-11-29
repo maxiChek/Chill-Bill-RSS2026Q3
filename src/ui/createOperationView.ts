@@ -2,6 +2,7 @@ import { createTextField, createLabel } from './helpers/fields';
 import type { Member, Expense, ExpenseSplit } from '../models/types';
 import { buildEqualSplits } from '../domain/split';
 import { toKopecks } from '../domain/money';
+import { moneySettings } from '../settings';
 
 type CreateOperationViewHandlers = {
   onSubmit: (expense: Expense) => void;
@@ -131,7 +132,7 @@ export function createOperationView(
 
       currentSplits = splitsInKopecks.map((s) => ({
         memberId: s.memberId,
-        amount: (s.amount / 100).toString(),
+        amount: (s.amount / moneySettings.minorUnitsPerMajorUnit).toString(),
       }));
     }
 
