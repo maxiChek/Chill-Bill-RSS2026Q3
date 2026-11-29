@@ -184,7 +184,8 @@ section {
   }
 }
 
-.members-header {
+.members-header,
+.expenses-header {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -208,17 +209,40 @@ section {
 }
 
 .expense {
-  flex-wrap: wrap;
-}
-
-.expense > span {
-  flex: 1;
+  flex-direction: column;
+  align-items: start;
 }
 
 .expense p {
   flex-basis: 100%;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+}
+
+.expense-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  p {
+    color: var(--color-text);
+    font-weight: 700;
+    span {
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+  }
+}
+
+.expense .expense-total {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.expense-buttons {
+  display: flex;
+  gap: var(--space-1);
 }
 
 /* --- Operation split rows --- */

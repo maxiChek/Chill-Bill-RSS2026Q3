@@ -22,8 +22,11 @@ export function createExpensesSection(
   const addOperationButton = document.createElement('button');
   addOperationButton.type = 'button';
   addOperationButton.textContent = '➕';
-  // навешиваем клик на кнопку
   addOperationButton.addEventListener('click', onAddOperation);
+
+  const expensesHeader = document.createElement('div');
+  expensesHeader.className = 'expenses-header';
+  expensesHeader.append(expensesHeading, addOperationButton);
 
   const expensesWrapper = document.createElement('div');
   expensesWrapper.className = 'expenses-wrapper';
@@ -32,8 +35,17 @@ export function createExpensesSection(
     const expense = document.createElement('div');
     expense.className = 'expense';
 
-    const expenseTitle = document.createElement('span');
-    expenseTitle.textContent = `${e.name} / ${e.date}`;
+    const expenseTitle = document.createElement('p');
+    expenseTitle.textContent = `${e.name}`;
+
+    const expenseDate = document.createElement('span');
+    expenseDate.className = 'expense-date';
+    expenseDate.textContent = ` / ${e.date}`;
+
+    expenseTitle.append(expenseDate);
+
+    const expenseButtons = document.createElement('div');
+    expenseButtons.className = 'expense-buttons';
 
     const editExpenseButton = document.createElement('button');
     editExpenseButton.type = 'button';
@@ -44,7 +56,14 @@ export function createExpensesSection(
     deleteExpenseButton.textContent = '❌';
     deleteExpenseButton.addEventListener('click', () => onDeleteOperation(e.id));
 
+    expenseButtons.append(editExpenseButton, deleteExpenseButton);
+
+    const expenseHeader = document.createElement('div');
+    expenseHeader.className = 'expense-header';
+    expenseHeader.append(expenseTitle, expenseButtons);
+
     const expenseTotal = document.createElement('p');
+    expenseTotal.className = 'expense-total';
     expenseTotal.textContent = formatMoney(e.total);
 
     const expensePayer = document.createElement('p');
@@ -55,23 +74,16 @@ export function createExpensesSection(
       .map((split) => {
         const debtor = getMemberName(group.members, split.memberId);
         if (!debtor) return;
-        return `${debtor} (${formatMoney(split.amount)})`;
+        return `${debtor} (${formatMoney(split.amount)})`;
       })
       .join(', ')}`;
 
-    expense.append(
-      expenseTitle,
-      editExpenseButton,
-      deleteExpenseButton,
-      expenseTotal,
-      expensePayer,
-      expenseDebtors,
-    );
+    expense.append(expenseHeader, expenseTotal, expensePayer, expenseDebtors);
     return expense;
   });
 
   appendOrEmpty(expensesWrapper, expensesElements, 'Пока никто ни за что не платил.');
 
-  expensesSection.append(expensesHeading, addOperationButton, expensesWrapper);
+  expensesSection.append(expensesHeader, expensesWrapper);
   return expensesSection;
 }
