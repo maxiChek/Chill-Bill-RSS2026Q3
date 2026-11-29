@@ -51,7 +51,11 @@ export function createMembersSection(
   addMemberButton.textContent = '➕';
   addMemberButton.addEventListener('click', () => onAddMember());
 
-  membersSection.append(memberHeading, addMemberButton, membersWrapper);
+  const membersHeader = document.createElement('div');
+  membersHeader.className = 'members-header';
+  membersHeader.append(memberHeading, addMemberButton);
+
+  membersSection.append(membersHeader, membersWrapper);
 
   return membersSection;
 }
