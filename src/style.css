@@ -245,6 +245,31 @@ section {
   gap: var(--space-1);
 }
 
+.operation-total {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.creditor-header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+
+.split-buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.splits-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 /* --- Operation split rows --- */
 
 .split-row {
