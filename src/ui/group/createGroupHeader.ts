@@ -11,9 +11,13 @@ export function createGroupHeader(
   { onDelete, onBack, onRename }: GroupHeaderHandlers,
 ) {
   const headerSection = document.createElement('section');
+  headerSection.className = 'group-header';
 
   const title = document.createElement('h1');
   title.textContent = group.name;
+
+  const buttonsWrapper = document.createElement('div');
+  buttonsWrapper.className = 'header-buttons';
 
   const editNameButton = document.createElement('button');
   editNameButton.type = 'button';
@@ -22,14 +26,16 @@ export function createGroupHeader(
 
   const deleteGroupButton = document.createElement('button');
   deleteGroupButton.type = 'button';
-  deleteGroupButton.textContent = 'Удалить группу';
+  deleteGroupButton.textContent = '❌';
   deleteGroupButton.addEventListener('click', () => onDelete(group.id));
 
   const returnButton = document.createElement('button');
   returnButton.type = 'button';
-  returnButton.textContent = 'Вернуться';
+  returnButton.textContent = '←';
   returnButton.addEventListener('click', onBack);
 
-  headerSection.append(title, editNameButton, deleteGroupButton, returnButton);
+  buttonsWrapper.append(returnButton, editNameButton, deleteGroupButton);
+
+  headerSection.append(buttonsWrapper, title);
   return headerSection;
 }
