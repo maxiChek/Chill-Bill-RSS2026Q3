@@ -27,7 +27,8 @@ export function createOperationView(
   const nameInput = createTextField('operation-name', 'Ужин в ресторане');
 
   const dateLabel = createLabel('Дата', 'operation-date');
-  const dateInput = createTextField('operation-date', '2026-11-25');
+  const dateInput = createTextField('operation-date');
+  dateInput.valueAsDate = new Date();
   dateInput.type = 'date';
   const payerSelect = document.createElement('select');
   payerSelect.id = 'payer-select';
