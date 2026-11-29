@@ -79,7 +79,6 @@ export function createExpensesSection(
     expenseDebtors.textContent = `Должники: ${e.splits
       .map((split) => {
         const debtor = getMemberName(group.members, split.memberId);
-        if (!debtor) return;
         return `${debtor} (${formatMoney(split.amount)})`;
       })
       .join(', ')}`;
