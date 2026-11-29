@@ -27,8 +27,8 @@ export function createOperationView(
   const nameInput = createTextField('operation-name', 'Ужин в ресторане');
 
   const dateLabel = createLabel('Дата', 'operation-date');
-  const dateInput = createTextField('operation-date', '25/11/2026');
-
+  const dateInput = createTextField('operation-date', '2026-11-25');
+  dateInput.type = 'date';
   const payerSelect = document.createElement('select');
   payerSelect.id = 'payer-select';
   const payerLabel = createLabel('Кто платит', 'payer-select');
@@ -42,6 +42,8 @@ export function createOperationView(
 
   const amountLabel = createLabel('Сумма', 'operation-amount');
   const amountInput = createTextField('operation-amount', '120');
+  amountInput.type = 'number';
+  amountInput.step = '0.01';
   const currency = document.createElement('span');
   currency.textContent = ' руб';
   const amountWrapper = document.createElement('div');
@@ -90,7 +92,8 @@ export function createOperationView(
       });
 
       const input = document.createElement('input');
-      input.type = 'text';
+      input.type = 'number';
+      input.step = '0.01';
       input.placeholder = 'Сумма';
       input.value = split.amount;
       // Сохраняем ввод
