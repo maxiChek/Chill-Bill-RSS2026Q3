@@ -89,12 +89,17 @@ export function createOperationView(
       row.className = 'split-row';
 
       const select = document.createElement('select');
+      const selectedIds = currentSplits
+        .filter((_, i) => i !== index) // Исключаем текущую строку
+        .map((s) => s.memberId);
       members.forEach((m) => {
-        const opt = document.createElement('option');
-        opt.value = m.id;
-        opt.textContent = m.name;
-        if (m.id === split.memberId) opt.selected = true;
-        select.append(opt);
+        if (!selectedIds.includes(m.id) || m.id === split.memberId) {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = m.name;
+          if (m.id === split.memberId) opt.selected = true;
+          select.append(opt);
+        }
       });
       // Сохраняем выбор при изменении
       select.addEventListener('change', (e) => {
@@ -109,6 +114,12 @@ export function createOperationView(
       // Сохраняем ввод
       input.addEventListener('input', (e) => {
         currentSplits[index].amount = (e.target as HTMLInputElement).value;
+
+        const total = currentSplits.reduce((acc, s) => {
+          return acc + toKopecks(Number(s.amount) || 0);
+        }, 0);
+
+        amountInput.value = (total / moneySettings.minorUnitsPerMajorUnit).toString();
       });
 
       const deleteBtn = document.createElement('button');
@@ -128,6 +139,7 @@ export function createOperationView(
 
   addSplitBtn.addEventListener('click', () => {
     if (members.length === 0) return;
+    if (currentSplits.length >= members.length) return;
     currentSplits.push({ memberId: members[0].id, amount: '' });
     renderSplits();
   });
