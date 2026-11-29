@@ -28,8 +28,8 @@ export function createOperationView(
 
   const dateLabel = createLabel('Дата', 'operation-date');
   const dateInput = createTextField('operation-date');
-  dateInput.valueAsDate = new Date();
   dateInput.type = 'date';
+  dateInput.valueAsDate = new Date();
   const payerSelect = document.createElement('select');
   payerSelect.id = 'payer-select';
   const payerLabel = createLabel('Кто платит', 'payer-select');
