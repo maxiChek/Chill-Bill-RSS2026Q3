@@ -154,9 +154,14 @@ button[type='submit']:hover {
   justify-content: space-between;
 }
 
+.groups-list span:first-child {
+  text-align: left;
+}
+
 .groups-list span:last-child {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+  flex-shrink: 0;
 }
 
 section {
