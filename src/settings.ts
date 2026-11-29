@@ -2,7 +2,7 @@ export const moneySettings = {
   /** Сколько Minor units (копейки) в одном major unit (рубль). */
   minorUnitsPerMajorUnit: 100,
   /** Символ (строка) после цифр */
-  symbol: 'руб',
+  symbol: ' BYN',
   /** Разделитель знаков */
   minorSeparator: ',',
 } as const;

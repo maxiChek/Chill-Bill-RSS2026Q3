@@ -40,7 +40,7 @@ export function groupsView(groups: Group[], { onOpen, onCreate, onLoadDemo }: Gr
     return item;
   };
 
-  const groupsListItems = groups.map(createGroupItem);
+  const groupsListItems = groups.map(createGroupItem).reverse();
   groupsList.append(...groupsListItems);
 
   container.append(heading, createGroupButton);

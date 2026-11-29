@@ -43,24 +43,32 @@ export function createOperationView(
   const amountLabel = createLabel('Сумма', 'operation-amount');
   const amountInput = createTextField('operation-amount', '120');
   const currency = document.createElement('span');
-  currency.textContent = ' руб';
+  currency.textContent = moneySettings.symbol;
   const amountWrapper = document.createElement('div');
+  amountWrapper.className = 'operation-total';
   amountWrapper.append(amountInput, currency);
 
   // --- Секция разделения (За кого платит) ---
+  const creditorHeader = document.createElement('div');
+  creditorHeader.className = 'creditor-header';
+
   const splitsTitle = document.createElement('h3');
   splitsTitle.textContent = 'За кого платит';
 
   const splitControls = document.createElement('div');
+  splitControls.className = 'split-buttons';
   const addSplitBtn = document.createElement('button');
   addSplitBtn.type = 'button';
   addSplitBtn.textContent = '+';
+  addSplitBtn.ariaLabel = 'Добавить строку разделения';
+  addSplitBtn.title = 'Добавить строку разделения';
 
   const equalSplitBtn = document.createElement('button');
   equalSplitBtn.type = 'button';
-  equalSplitBtn.textContent = 'Разделить на всех поровну';
+  equalSplitBtn.textContent = 'Разделить на всех';
 
-  splitControls.append(addSplitBtn, equalSplitBtn);
+  splitControls.append(equalSplitBtn, addSplitBtn);
+  creditorHeader.append(splitsTitle, splitControls);
 
   const splitsContainer = document.createElement('div');
   splitsContainer.className = 'splits-container';
@@ -101,6 +109,8 @@ export function createOperationView(
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.textContent = '❌';
+      deleteBtn.ariaLabel = 'Удалить строку разделения';
+      deleteBtn.title = 'Удалить строку разделения';
       deleteBtn.addEventListener('click', () => {
         currentSplits = currentSplits.filter((_, i) => i !== index);
         renderSplits();
@@ -170,8 +180,7 @@ export function createOperationView(
     payerSelect,
     amountLabel,
     amountWrapper,
-    splitsTitle,
-    splitControls,
+    creditorHeader,
     splitsContainer,
     commentLabel,
     commentInput,
