@@ -13,7 +13,7 @@ export const MOCK_DATA: Group[] = [
       {
         id: 'exp11',
         name: 'Аренда машины',
-        date: '12.10.2026',
+        date: '2026-10-12',
         paidById: 'member11',
         total: 9900,
         splits: [
@@ -35,7 +35,7 @@ export const MOCK_DATA: Group[] = [
       {
         id: 'exp12',
         name: 'Обед',
-        date: '12.10.2026',
+        date: '2026-10-12',
         paidById: 'member12',
         total: 10000,
         splits: [

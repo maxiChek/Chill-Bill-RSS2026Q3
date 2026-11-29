@@ -1,9 +1,9 @@
 import type { Group } from '../../models/types';
 import { formatMoney } from '../../domain/money';
+import { formatDate, sortExpensesByDateDesc } from '../../domain/date';
 import { getMemberName } from '../helpers/members';
 import { appendOrEmpty } from '../helpers/list';
 
-// тип для обработчиков
 type ExpensesSectionHandlers = {
   onAddOperation: () => void;
   onDeleteOperation: (expenseId: string) => void;
@@ -33,7 +33,7 @@ export function createExpensesSection(
   const expensesWrapper = document.createElement('div');
   expensesWrapper.className = 'expenses-wrapper';
 
-  const expensesElements = group.expenses.map((e) => {
+  const expensesElements = sortExpensesByDateDesc(group.expenses).map((e) => {
     const expense = document.createElement('div');
     expense.className = 'expense';
 
@@ -42,7 +42,7 @@ export function createExpensesSection(
 
     const expenseDate = document.createElement('span');
     expenseDate.className = 'expense-date';
-    expenseDate.textContent = ` / ${e.date}`;
+    expenseDate.textContent = ` / ${formatDate(e.date)}`;
 
     expenseTitle.append(expenseDate);
 

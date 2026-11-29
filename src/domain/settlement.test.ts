@@ -15,7 +15,7 @@ describe('calculateSettlement', () => {
         {
           id: 'exp11',
           name: 'Аренда машины',
-          date: '12.10.2026',
+          date: '2026-10-12',
           paidById: 'member11',
           total: 9900,
           splits: [
@@ -36,7 +36,7 @@ describe('calculateSettlement', () => {
         {
           id: 'exp12',
           name: 'Ужин',
-          date: '12.10.2026',
+          date: '2026-10-12',
           paidById: 'member12',
           total: 9900,
           splits: [
@@ -57,7 +57,7 @@ describe('calculateSettlement', () => {
         {
           id: 'exp13',
           name: 'Бензин',
-          date: '12.10.2026',
+          date: '2026-10-12',
           paidById: 'member13',
           total: 9900,
           splits: [
@@ -89,7 +89,7 @@ describe('calculateSettlement', () => {
         {
           id: 'exp11',
           name: 'Аренда машины',
-          date: '12.10.2026',
+          date: '2026-10-12',
           paidById: 'member11',
           total: 9900,
           splits: [
@@ -102,7 +102,7 @@ describe('calculateSettlement', () => {
         {
           id: 'exp12',
           name: 'Аренда машины',
-          date: '12.10.2026',
+          date: '2026-10-12',
           paidById: 'member11',
           total: 9900,
           splits: [
@@ -115,7 +115,7 @@ describe('calculateSettlement', () => {
         {
           id: 'exp13',
           name: 'Аренда машины',
-          date: '12.10.2026',
+          date: '2026-10-12',
           paidById: 'member11',
           total: 9900,
           splits: [
