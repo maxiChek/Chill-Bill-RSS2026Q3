@@ -3,6 +3,7 @@ import type { Member, Expense, ExpenseSplit } from '../models/types';
 import { buildEqualSplits } from '../domain/split';
 import { toKopecks } from '../domain/money';
 import { moneySettings } from '../settings';
+import { openAlertDialog } from './helpers/dialog';
 
 type CreateOperationViewHandlers = {
   onSubmit: (expense: Expense) => void;
@@ -208,14 +209,20 @@ export function createOperationView(
 
     // 3. Валидация: если сумма не число или 0, не отправляем
     if (isNaN(totalAmount) || totalAmount <= 0) {
-      alert('Введите корректную сумму');
+      void openAlertDialog({
+        title: 'Ошибка',
+        text: 'Введите корректную сумму',
+      });
       return;
     }
 
     // 4. ВАЛИДАЦИЯ: сумма долей должна строго равняться общей сумме!
     const splitsSum = splits.reduce((acc, s) => acc + s.amount, 0);
     if (splitsSum !== totalAmount) {
-      alert('Сумма долей должна быть равна общей сумме операции');
+      void openAlertDialog({
+        title: 'Ошибка',
+        text: 'Введите корректную сумму',
+      });
       return;
     }
 
