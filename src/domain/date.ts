@@ -3,5 +3,5 @@ export function formatDate(isoDate: string): string {
 }
 
 export function sortExpensesByDateDesc<T extends { date: string }>(expenses: T[]): T[] {
-  return [...expenses].sort((a, b) => b.date.localeCompare(a.date));
+  return [...expenses].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
