@@ -214,7 +214,6 @@ section {
 }
 
 .expense p {
-  flex-basis: 100%;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
@@ -228,11 +227,12 @@ section {
   p {
     color: var(--color-text);
     font-weight: 700;
-    span {
-      color: var(--color-text-muted);
-      font-weight: 400;
-    }
   }
+}
+
+.expense-date {
+  color: var(--color-text-muted);
+  font-weight: 400;
 }
 
 .expense .expense-total {
