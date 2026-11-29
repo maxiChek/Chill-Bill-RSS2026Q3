@@ -30,11 +30,15 @@ export function createMembersSection(
     const editMemberButton = document.createElement('button');
     editMemberButton.type = 'button';
     editMemberButton.textContent = '✏️';
+    editMemberButton.ariaLabel = `Редактировать участника: ${m.name}`;
+    editMemberButton.title = `Редактировать участника: ${m.name}`;
     editMemberButton.addEventListener('click', () => onEditMember(m.id));
 
     const deleteMemberButton = document.createElement('button');
     deleteMemberButton.type = 'button';
     deleteMemberButton.textContent = '❌';
+    deleteMemberButton.ariaLabel = `Удалить участника: ${m.name}`;
+    deleteMemberButton.title = `Удалить участника: ${m.name}`;
     deleteMemberButton.addEventListener('click', () => onDeleteMember(m.id));
 
     buttonsWrapper.append(editMemberButton, deleteMemberButton);
@@ -49,6 +53,8 @@ export function createMembersSection(
   const addMemberButton = document.createElement('button');
   addMemberButton.type = 'button';
   addMemberButton.textContent = '➕';
+  addMemberButton.ariaLabel = 'Добавить участника';
+  addMemberButton.title = 'Добавить участника';
   addMemberButton.addEventListener('click', () => onAddMember());
 
   const membersHeader = document.createElement('div');

@@ -60,6 +60,8 @@ export function createOperationView(
   const addSplitBtn = document.createElement('button');
   addSplitBtn.type = 'button';
   addSplitBtn.textContent = '+';
+  addSplitBtn.ariaLabel = 'Добавить строку разделения';
+  addSplitBtn.title = 'Добавить строку разделения';
 
   const equalSplitBtn = document.createElement('button');
   equalSplitBtn.type = 'button';
@@ -107,6 +109,8 @@ export function createOperationView(
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.textContent = '❌';
+      deleteBtn.ariaLabel = 'Удалить строку разделения';
+      deleteBtn.title = 'Удалить строку разделения';
       deleteBtn.addEventListener('click', () => {
         currentSplits = currentSplits.filter((_, i) => i !== index);
         renderSplits();

@@ -22,6 +22,8 @@ export function createExpensesSection(
   const addOperationButton = document.createElement('button');
   addOperationButton.type = 'button';
   addOperationButton.textContent = '➕';
+  addOperationButton.ariaLabel = 'Добавить операцию';
+  addOperationButton.title = 'Добавить операцию';
   addOperationButton.addEventListener('click', onAddOperation);
 
   const expensesHeader = document.createElement('div');
@@ -50,10 +52,14 @@ export function createExpensesSection(
     const editExpenseButton = document.createElement('button');
     editExpenseButton.type = 'button';
     editExpenseButton.textContent = '✏️';
+    editExpenseButton.ariaLabel = `Редактировать операцию: ${e.name}`;
+    editExpenseButton.title = `Редактировать операцию: ${e.name}`;
 
     const deleteExpenseButton = document.createElement('button');
     deleteExpenseButton.type = 'button';
     deleteExpenseButton.textContent = '❌';
+    deleteExpenseButton.ariaLabel = `Удалить операцию: ${e.name}`;
+    deleteExpenseButton.title = `Удалить операцию: ${e.name}`;
     deleteExpenseButton.addEventListener('click', () => onDeleteOperation(e.id));
 
     expenseButtons.append(editExpenseButton, deleteExpenseButton);

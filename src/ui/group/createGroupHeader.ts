@@ -22,16 +22,22 @@ export function createGroupHeader(
   const editNameButton = document.createElement('button');
   editNameButton.type = 'button';
   editNameButton.textContent = '✏️';
+  editNameButton.ariaLabel = 'Переименовать группу';
+  editNameButton.title = 'Переименовать группу';
   editNameButton.addEventListener('click', onRename);
 
   const deleteGroupButton = document.createElement('button');
   deleteGroupButton.type = 'button';
   deleteGroupButton.textContent = '❌';
+  deleteGroupButton.ariaLabel = 'Удалить группу';
+  deleteGroupButton.title = 'Удалить группу';
   deleteGroupButton.addEventListener('click', () => onDelete(group.id));
 
   const returnButton = document.createElement('button');
   returnButton.type = 'button';
   returnButton.textContent = '←';
+  returnButton.ariaLabel = 'Вернуться к списку групп';
+  returnButton.title = 'Вернуться к списку групп';
   returnButton.addEventListener('click', onBack);
 
   buttonsWrapper.append(returnButton, editNameButton, deleteGroupButton);
