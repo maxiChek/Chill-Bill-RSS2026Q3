@@ -2,7 +2,6 @@ import { createTextField, createLabel } from './helpers/fields';
 import type { Member, Expense, ExpenseSplit } from '../models/types';
 import { buildEqualSplits } from '../domain/split';
 import { toKopecks } from '../domain/money';
-import { openConfirmDialog } from './helpers/dialog';
 
 type CreateOperationViewHandlers = {
   onSubmit: (expense: Expense) => void;
@@ -121,25 +120,20 @@ export function createOperationView(
     const totalKopecks = toKopecks(Number(amountInput.value));
 
     if (isNaN(totalKopecks) || totalKopecks <= 0) {
-      void openConfirmDialog({
-        title: 'Ошибка',
-        text: 'Сначала введите корректную общую сумму операции',
-        submitLabel: 'ОК',
-        cancelLabel: '',
-      });
-      return;
+      // пустые строки для всех
+      currentSplits = members.map((m) => ({ memberId: m.id, amount: '' }));
+    } else {
+      // считаем поровну
+      const splitsInKopecks = buildEqualSplits(
+        totalKopecks,
+        members.map((m) => m.id),
+      );
+
+      currentSplits = splitsInKopecks.map((s) => ({
+        memberId: s.memberId,
+        amount: (s.amount / 100).toString(),
+      }));
     }
-
-    const splitsInKopecks = buildEqualSplits(
-      totalKopecks,
-      members.map((m) => m.id),
-    );
-
-    // копейки обратно в рубли для отображения в UI
-    currentSplits = splitsInKopecks.map((s) => ({
-      memberId: s.memberId,
-      amount: (s.amount / 100).toString(),
-    }));
 
     renderSplits();
   });
