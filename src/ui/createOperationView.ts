@@ -77,8 +77,6 @@ export function createOperationView(
   const splitsContainer = document.createElement('div');
   splitsContainer.className = 'splits-container';
 
-  // Локальное состояние для строк разделения (UI-уровень)
-  // потом вынести в отдельный стейт, но для вьюхи сойдет
   let currentSplits: { memberId: string; amount: string }[] = [];
 
   const recalcTotalFromSplits = () => {
@@ -123,11 +121,7 @@ export function createOperationView(
       input.addEventListener('input', (e) => {
         currentSplits[index].amount = (e.target as HTMLInputElement).value;
 
-        const total = currentSplits.reduce((acc, s) => {
-          return acc + toKopecks(Number(s.amount) || 0);
-        }, 0);
-
-        amountInput.value = (total / moneySettings.minorUnitsPerMajorUnit).toString();
+        recalcTotalFromSplits();
       });
 
       const deleteBtn = document.createElement('button');
