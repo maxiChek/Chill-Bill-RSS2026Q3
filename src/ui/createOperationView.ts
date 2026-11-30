@@ -77,9 +77,14 @@ export function createOperationView(
   const splitsContainer = document.createElement('div');
   splitsContainer.className = 'splits-container';
 
-  // Локальное состояние для строк разделения (UI-уровень)
-  // потом вынести в отдельный стейт, но для вьюхи сойдет
   let currentSplits: { memberId: string; amount: string }[] = [];
+
+  const recalcTotalFromSplits = () => {
+    const total = currentSplits.reduce((acc, s) => {
+      return acc + toKopecks(Number(s.amount) || 0);
+    }, 0);
+    amountInput.value = (total / moneySettings.minorUnitsPerMajorUnit).toString();
+  };
 
   const renderSplits = () => {
     splitsContainer.replaceChildren(); // Очищаем
@@ -89,16 +94,22 @@ export function createOperationView(
       row.className = 'split-row';
 
       const select = document.createElement('select');
+      const selectedIds = currentSplits
+        .filter((_, i) => i !== index) // Исключаем текущую строку
+        .map((s) => s.memberId);
       members.forEach((m) => {
-        const opt = document.createElement('option');
-        opt.value = m.id;
-        opt.textContent = m.name;
-        if (m.id === split.memberId) opt.selected = true;
-        select.append(opt);
+        if (!selectedIds.includes(m.id) || m.id === split.memberId) {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = m.name;
+          if (m.id === split.memberId) opt.selected = true;
+          select.append(opt);
+        }
       });
       // Сохраняем выбор при изменении
       select.addEventListener('change', (e) => {
         currentSplits[index].memberId = (e.target as HTMLSelectElement).value;
+        renderSplits();
       });
 
       const input = document.createElement('input');
@@ -109,6 +120,8 @@ export function createOperationView(
       // Сохраняем ввод
       input.addEventListener('input', (e) => {
         currentSplits[index].amount = (e.target as HTMLInputElement).value;
+
+        recalcTotalFromSplits();
       });
 
       const deleteBtn = document.createElement('button');
@@ -118,6 +131,7 @@ export function createOperationView(
       deleteBtn.title = 'Удалить строку разделения';
       deleteBtn.addEventListener('click', () => {
         currentSplits = currentSplits.filter((_, i) => i !== index);
+        recalcTotalFromSplits();
         renderSplits();
       });
 
@@ -128,7 +142,13 @@ export function createOperationView(
 
   addSplitBtn.addEventListener('click', () => {
     if (members.length === 0) return;
-    currentSplits.push({ memberId: members[0].id, amount: '' });
+    if (currentSplits.length >= members.length) return;
+
+    const used = new Set(currentSplits.map((s) => s.memberId));
+    const free = members.find((m) => !used.has(m.id));
+    if (!free) return;
+
+    currentSplits.push({ memberId: free.id, amount: '' });
     renderSplits();
   });
 
@@ -221,7 +241,7 @@ export function createOperationView(
     if (splitsSum !== totalAmount) {
       void openAlertDialog({
         title: 'Ошибка',
-        text: 'Введите корректную сумму',
+        text: 'Сумма долей должна быть равна общей сумме операции',
       });
       return;
     }
