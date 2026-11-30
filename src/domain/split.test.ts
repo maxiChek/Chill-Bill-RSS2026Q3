@@ -47,12 +47,14 @@ describe('buildEqualSplits', () => {
     expect(buildEqualSplits(100, [])).toEqual([]);
   });
 
-  it('сумма всех долей всегда равна исходной сумме', () => {
-    const total = 997; // Просто рандомное число
-    const members = ['a', 'b', 'c', 'd', 'e'];
+  it('сумма всех долей вседа равна исходной сумме', () => {
+    const total = 997;
+    const members = ['a', 'b', 'c', 'd', 'c'];
     const result = buildEqualSplits(total, members);
 
     const sum = result.reduce((acc, split) => acc + split.amount, 0);
     expect(sum).toBe(total);
   });
+
+  it(() => {});
 });
